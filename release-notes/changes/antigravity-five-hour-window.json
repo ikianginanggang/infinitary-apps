@@ -5,7 +5,7 @@
       "kind": "improvement",
       "title": "Antigravity accounts show five-hour session meters",
       "body": "Antigravity accounts now show each model group's five-hour session meter alongside its weekly meter in Subscriptions, and pause that group's models until the five-hour reset when it runs out.",
-      "area": "Subscriptions",
+      "area": "subscriptions",
       "picture": {
         "dark": "antigravity-five-hour-window-dark.webp",
         "light": "antigravity-five-hour-window-light.webp",
