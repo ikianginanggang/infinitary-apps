@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "antigravity-five-hour-window",
+      "kind": "improvement",
+      "title": "Antigravity accounts show five-hour session meters",
+      "body": "Antigravity accounts now show each model group's five-hour session meter alongside its weekly meter in Subscriptions, and pause that group's models until the five-hour reset when it runs out.",
+      "area": "Subscriptions",
+      "picture": {
+        "dark": "antigravity-five-hour-window-dark.webp",
+        "light": "antigravity-five-hour-window-light.webp",
+        "alt": "Subscriptions shows the Antigravity account with session and weekly meters for both the Claude and GPT group and the Gemini group."
+      },
+      "noDocsSite": "The subscriptions page already documents Antigravity model-group meters; the five-hour meter appears in the same row with the same reset behavior.",
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

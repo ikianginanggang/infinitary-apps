@@ -146,7 +146,9 @@ test("a paired computer receives Google's code from home for its Antigravity fol
           ]);
         })
         .toEqual([
+          ["model:claude+gpt:5h", 100],
           ["model:claude+gpt:7d", 100],
+          ["model:gemini:5h", 99],
           ["model:gemini:7d", 98],
         ]);
       const dir = process.env.INFINITARY_ANTIGRAVITY_EVIDENCE;

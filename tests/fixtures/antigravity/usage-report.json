@@ -27,6 +27,13 @@
               "window": "weekly",
               "remaining_fraction": 0.9783080220222473,
               "reset_time": "2026-11-19T02:32:13Z"
+            },
+            {
+              "id": "gemini-5h",
+              "name": "Five Hour Limit Remaining",
+              "window": "5h",
+              "remaining_fraction": 0.9854618906974792,
+              "reset_time": "2026-11-12T10:39:00Z"
             }
           ]
         },
@@ -40,6 +47,12 @@
               "window": "weekly",
               "remaining_fraction": 1,
               "reset_time": "2026-11-19T05:53:45Z"
+            },
+            {
+              "id": "3p-5h",
+              "name": "Five Hour Limit Remaining",
+              "window": "5h",
+              "remaining_fraction": 1
             }
           ]
         }

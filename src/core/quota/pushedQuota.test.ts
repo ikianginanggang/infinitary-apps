@@ -146,18 +146,22 @@ describe("pushedProviderViews", () => {
   });
 
   // #982: one meter per Antigravity model group, named by the families it bounds.
-  it("names a model group's weekly window by the families it bounds", () => {
+  it("names a model group's five-hour and weekly windows by the families they bound", () => {
     const [row] = pushedProviderViews(
       accounts,
       () => [
         { windowId: "model:gemini:7d", utilization: 0, at: NOW },
+        { windowId: "model:gemini:5h", utilization: 0, at: NOW },
         { windowId: "model:claude+gpt:7d", utilization: 0, at: NOW },
+        { windowId: "model:claude+gpt:5h", utilization: 0, at: NOW },
       ],
       NOW,
     );
-    expect(row?.windows.map((window) => window.label)).toEqual([
-      "weekly (Claude, GPT)",
-      "weekly (Gemini)",
+    expect(row?.windows.map((window) => [window.label, window.windowSeconds])).toEqual([
+      ["session (Claude, GPT)", 18_000],
+      ["weekly (Claude, GPT)", 604_800],
+      ["session (Gemini)", 18_000],
+      ["weekly (Gemini)", 604_800],
     ]);
   });
 

@@ -619,7 +619,12 @@ describe("reading the Antigravity allowance", () => {
 
     expect(read).toMatchObject({
       status: "ok",
-      windows: [{ windowId: "model:gemini:7d" }, { windowId: "model:claude+gpt:7d" }],
+      windows: [
+        { windowId: "model:gemini:7d" },
+        { windowId: "model:gemini:5h" },
+        { windowId: "model:claude+gpt:7d" },
+        { windowId: "model:claude+gpt:5h" },
+      ],
     });
     // The program's updater never started, so a read leaves the installed
     // program as it was; the sign-in check goes before the report.
@@ -643,7 +648,12 @@ describe("reading the Antigravity allowance", () => {
 
     expect(read).toMatchObject({
       status: "ok",
-      windows: [{ windowId: "model:gemini:7d" }, { windowId: "model:claude+gpt:7d" }],
+      windows: [
+        { windowId: "model:gemini:7d" },
+        { windowId: "model:gemini:5h" },
+        { windowId: "model:claude+gpt:7d" },
+        { windowId: "model:claude+gpt:5h" },
+      ],
     });
     const env = {
       AGY_CLI_DISABLE_AUTO_UPDATE: "true",

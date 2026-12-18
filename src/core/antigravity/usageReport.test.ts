@@ -15,7 +15,7 @@ const REPORT = readFileSync("tests/fixtures/antigravity/usage-report.json", "utf
 const NOW = Date.parse("2026-11-12T05:40:00Z");
 
 describe("the Antigravity usage report", () => {
-  it("reads each group's weekly limit as a window scoped to the group's families", () => {
+  it("reads each group's five-hour and weekly limits as windows scoped to the group's families", () => {
     const windows = parseUsageReport(REPORT, NOW);
 
     expect(windows).toEqual([
@@ -27,10 +27,23 @@ describe("the Antigravity usage report", () => {
         at: NOW,
       },
       {
+        windowId: "model:gemini:5h",
+        status: "allowed",
+        utilization: expect.closeTo(1 - 0.9854618906974792),
+        resetsAt: Date.parse("2026-11-12T10:39:00Z"),
+        at: NOW,
+      },
+      {
         windowId: "model:claude+gpt:7d",
         status: "allowed",
         utilization: 0,
         resetsAt: Date.parse("2026-11-19T05:53:45Z"),
+        at: NOW,
+      },
+      {
+        windowId: "model:claude+gpt:5h",
+        status: "allowed",
+        utilization: 0,
         at: NOW,
       },
     ]);
@@ -41,12 +54,18 @@ describe("the Antigravity usage report", () => {
       {
         name: "Gemini Models",
         families: ["gemini"],
-        limits: [{ leftPercent: 97.83080220222473, resetsAt: Date.parse("2026-11-19T02:32:13Z") }],
+        limits: [
+          { leftPercent: 97.83080220222473, resetsAt: Date.parse("2026-11-19T02:32:13Z") },
+          { leftPercent: 98.54618906974792, resetsAt: Date.parse("2026-11-12T10:39:00Z") },
+        ],
       },
       {
         name: "Claude and GPT models",
         families: ["claude", "gpt"],
-        limits: [{ leftPercent: 100, resetsAt: Date.parse("2026-11-19T05:53:45Z") }],
+        limits: [
+          { leftPercent: 100, resetsAt: Date.parse("2026-11-19T05:53:45Z") },
+          { leftPercent: 100 },
+        ],
       },
     ]);
   });
@@ -65,7 +84,9 @@ describe("the Antigravity usage report", () => {
 
     expect(parseUsageReport(spent, NOW)).toEqual([
       expect.objectContaining({ windowId: "model:gemini:7d", status: "rejected", utilization: 1 }),
+      expect.objectContaining({ windowId: "model:gemini:5h", status: "allowed" }),
       expect.objectContaining({ windowId: "model:claude+gpt:7d", status: "allowed" }),
+      expect.objectContaining({ windowId: "model:claude+gpt:5h", status: "allowed" }),
     ]);
   });
 

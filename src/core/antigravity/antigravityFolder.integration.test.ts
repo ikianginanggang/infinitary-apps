@@ -303,7 +303,9 @@ describe("Antigravity per-account folder isolation", () => {
     expect(await allowance.onPress()).toBe(true);
     expect(recorded).toEqual([
       ["acct_folder", "model:gemini:7d"],
+      ["acct_folder", "model:gemini:5h"],
       ["acct_folder", "model:claude+gpt:7d"],
+      ["acct_folder", "model:claude+gpt:5h"],
     ]);
     const log = readFileSync(logPath, "utf8")
       .split("\n")

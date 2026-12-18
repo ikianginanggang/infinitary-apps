@@ -196,8 +196,8 @@ test("an Antigravity chip shows Google's terms first, and Sign in with Google ad
           ["usage", "--json"],
           ["-p", "/usage"],
         ]);
-      // Each model group's weekly limit in the report is a meter of its own (#982):
-      // Gemini at 98% left, Claude and GPT at 100%.
+      // Each model group's five-hour and weekly limits in the report are meters of their own:
+      // Gemini at 99% (5h) and 98% (7d) left, Claude and GPT at 100%.
       await expect
         .poll(async () => {
           const snapshot = await page.evaluate(() => window.infinitary.quota.snapshot());
@@ -208,7 +208,9 @@ test("an Antigravity chip shows Google's terms first, and Sign in with Google ad
           ]);
         })
         .toEqual([
+          ["model:claude+gpt:5h", 100],
           ["model:claude+gpt:7d", 100],
+          ["model:gemini:5h", 99],
           ["model:gemini:7d", 98],
         ]);
       await regionShot(list, picture("antigravity-connected"));
