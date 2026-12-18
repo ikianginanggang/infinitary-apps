@@ -12,12 +12,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        machine: [windows-2025, shell-pc-win11]
+        machine: [shell-pc-win11]
     runs-on: ${{ matrix.machine }}
     timeout-minutes: 10
     steps:
       - name: List the sleep states Windows offers
-        shell: pwsh
+        shell: powershell
         run: |
           powercfg /a
           Get-CimInstance Win32_ComputerSystem | Select-Object Manufacturer,Model,HypervisorPresent | Format-List
